@@ -6,3 +6,8 @@
 //
 
 import Foundation
+
+struct Item: Identifiable, Sendable {
+    let id = UUID()
+    let value: Int
+}

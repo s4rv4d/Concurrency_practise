@@ -8,14 +8,35 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @State private var viewModel = ConcurrencyViewModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        VStack(spacing: 20) {
+            if viewModel.isLoading {
+                ProgressView()
+            }
+            
+            List(viewModel.items) { item in
+                Text("Value: \(item.value)")
+            }
+            
+            HStack {
+                Button("Load Items") {
+                    viewModel.loadItems()
+                }
+                
+                Button("Cancel") {
+                    viewModel.cancelLoading()
+                }
+                
+                Button("Clear") {
+                    Task {
+                        await viewModel.clearCache()
+                    }
+                }
+            }
+        }.padding()
     }
 }
 
